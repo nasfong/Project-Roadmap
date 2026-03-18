@@ -1,12 +1,28 @@
+language: "en-US"
+tone_instructions: "Be concise. Flag real issues only."
+
 reviews:
+  profile: "chill"        # chill | assertive
   request_changes_workflow: false
   high_level_summary: true
-  poem: true
+  poem: false
   review_status: true
   collapse_walkthrough: false
-  path_filters:
-    - '!**/*.test.*'
-    - '!**/*.spec.*'
-    - '!**/node_modules/**'
-    - '!**/dist/**'
-    - '!**/build/**'
+
+  path_instructions:
+    - path: "src/components/**"
+      instructions: "Check for accessibility (aria labels, keyboard nav). Flag missing tests."
+    - path: "src/lib/api/**"
+      instructions: "Check for proper error handling. Flag any exposed secrets or API keys."
+    - path: "e2e/**"
+      instructions: "Ensure tests cover happy path AND error states."
+
+  auto_review:
+    enabled: true
+    drafts: false         # skip draft PRs
+    base_branches:
+      - "main"
+      - "develop"
+
+chat:
+  auto_reply: true
